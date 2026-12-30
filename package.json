@@ -3,12 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "npm run cljs:release && next build",
+    "build:web": "next build",
+    "preview": "python3 -m http.server 3000 --directory out",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cljs:build": "shadow-cljs compile engine",
+    "cljs:release": "shadow-cljs release engine",
+    "cljs:watch": "shadow-cljs watch engine",
+    "cljs:test": "shadow-cljs compile test"
   },
   "dependencies": {
+    "lucide-react": "^0.511.0",
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3"
@@ -21,6 +28,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
+    "shadow-cljs": "^2.28.23",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

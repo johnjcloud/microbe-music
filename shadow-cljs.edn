@@ -1,0 +1,24 @@
+{:source-paths ["cljs/src" "cljs/test"]
+ :dependencies []
+ :builds
+ {:engine
+  {:target :esm
+   :output-dir "src/engine/generated"
+   :modules
+   {:index
+    {:exports
+     {parseRatio microbe.api/parse-ratio
+      generateScale microbe.api/generate-scale
+      detectMosSizes microbe.api/detect-mos-sizes
+      generateBar microbe.api/generate-bar
+      exportScale microbe.api/export-scale
+      listStyles microbe.api/list-styles
+      listRatioPresets microbe.api/list-ratio-presets
+      listFamousScales microbe.api/list-famous-scales}}}
+   :compiler-options {:output-feature-set :es2020}}
+  :test
+  {:target :node-test
+   :output-to "target/cljs-test.js"
+   :ns-regexp "-test$"
+   :autorun true
+   :compiler-options {:output-feature-set :es2020}}}}
