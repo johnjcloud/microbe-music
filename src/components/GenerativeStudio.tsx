@@ -51,9 +51,10 @@ export function GenerativeStudio({
   const [exporting, setExporting] = useState(false);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
-  const activeStyleInfo = styles.find((s) => s.id === selectedStyle) ?? styles[0];
+  const activeStyleInfo =
+    styles.find((s) => s.id === selectedStyle) ?? styles[0];
 
-  // Live waveform visualizer
+  // Phosphor-inspired oscilloscope waveform visualizer
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -68,18 +69,22 @@ export function GenerativeStudio({
       const h = canvas.height;
       ctx2d.clearRect(0, 0, w, h);
 
-      // Center baseline
-      ctx2d.strokeStyle = "rgba(51, 65, 85, 0.5)";
+      // Subtle microscope reticle gridlines
+      ctx2d.strokeStyle = "rgba(58, 64, 52, 0.45)";
       ctx2d.lineWidth = 1;
       ctx2d.beginPath();
       ctx2d.moveTo(0, h / 2);
       ctx2d.lineTo(w, h / 2);
+      for (let gx = w / 4; gx < w; gx += w / 4) {
+        ctx2d.moveTo(gx, 0);
+        ctx2d.lineTo(gx, h);
+      }
       ctx2d.stroke();
 
       if (analyser && data) {
         analyser.getByteTimeDomainData(data);
-        ctx2d.strokeStyle = isPlaying ? "#22d3ee" : "#64748b";
-        ctx2d.lineWidth = 2;
+        ctx2d.strokeStyle = isPlaying ? "#38D39F" : "#6E695E";
+        ctx2d.lineWidth = 1.8;
         ctx2d.beginPath();
         const slice = w / data.length;
         for (let i = 0; i < data.length; i++) {
@@ -114,15 +119,21 @@ export function GenerativeStudio({
   }
 
   return (
-    <section className="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 shadow-xl backdrop-blur">
-      <div className="mb-4 flex items-center justify-between gap-2">
+    <section className="rounded-2xl border border-[#272B23] bg-[#141612] p-5">
+      <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#23271F] pb-3">
         <div className="flex items-center gap-2">
-          <AudioWaveform className="h-4 w-4 text-emerald-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
-            ClojureScript Generative Engine
+          <AudioWaveform className="h-3.5 w-3.5 text-[#38D39F]" />
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A29B8D]">
+            03 · Generative Engine
           </h2>
         </div>
-        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+        <span
+          className={`rounded-md border px-2 py-0.5 font-mono text-[10px] tabular-nums ${
+            isPlaying
+              ? "border-[#38D39F]/50 bg-[#38D39F]/12 text-[#38D39F]"
+              : "border-[#272B23] bg-[#0F110D] text-[#6E695E]"
+          }`}
+        >
           {isPlaying
             ? `BAR ${barBeat.bar} · BEAT ${barBeat.beat}`
             : "STANDBY"}
@@ -140,19 +151,19 @@ export function GenerativeStudio({
               onClick={() => onSelectStyle(st)}
               className={`rounded-xl border p-3 text-left transition cursor-pointer ${
                 active
-                  ? "border-emerald-400/70 bg-emerald-500/15 shadow-[0_0_20px_rgba(16,185,129,0.12)]"
-                  : "border-slate-800 bg-slate-950/70 hover:border-slate-600"
+                  ? "border-[#38D39F]/70 bg-[#38D39F]/10"
+                  : "border-[#242820] bg-[#0F110D] hover:border-[#3A4034]"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-100">
+                <span className="text-sm font-semibold text-[#F2ECE0]">
                   {st.name}
                 </span>
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[10px] tabular-nums text-[#6E695E]">
                   {st.defaultBpm} BPM
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-[#A29B8D]">
                 {st.tagline}
               </p>
             </button>
@@ -160,26 +171,26 @@ export function GenerativeStudio({
         })}
       </div>
 
-      {/* Transport + Live Waveform */}
-      <div className="mb-5 space-y-3 overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+      {/* Transport + Live Oscilloscope + Volume */}
+      <div className="mb-5 space-y-3 overflow-hidden rounded-xl border border-[#242820] bg-[#0F110D] p-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onTogglePlay}
-            className={`flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition cursor-pointer ${
+            className={`flex shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-3 text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
               isPlaying
-                ? "bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/60 hover:bg-rose-500/30"
-                : "bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 hover:bg-emerald-400"
+                ? "border border-[#E05263]/70 bg-[#E05263]/18 text-[#F49AA5] hover:bg-[#E05263]/28"
+                : "bg-[#38D39F] text-[#0C0D0B] hover:bg-[#4EE0AE]"
             }`}
           >
             {isPlaying ? (
               <>
-                <Square className="h-4 w-4 fill-current" />
+                <Square className="h-3.5 w-3.5 fill-current" />
                 Stop
               </>
             ) : (
               <>
-                <Play className="h-4 w-4 fill-current" />
+                <Play className="h-3.5 w-3.5 fill-current" />
                 Generate
               </>
             )}
@@ -189,13 +200,15 @@ export function GenerativeStudio({
             ref={canvasRef}
             width={340}
             height={54}
-            className="h-12 min-w-0 flex-1 rounded-lg bg-slate-900/90"
+            className="h-12 min-w-0 flex-1 rounded-md border border-[#1E221A] bg-[#0B0C0A]"
           />
         </div>
 
-        <div className="flex min-w-0 items-center gap-2.5 border-t border-slate-800/70 pt-2.5">
-          <Volume2 className="h-4 w-4 shrink-0 text-slate-400" />
-          <span className="shrink-0 text-xs text-slate-400">Volume</span>
+        <div className="flex min-w-0 items-center gap-2.5 border-t border-[#1E221A] pt-2.5">
+          <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#6E695E]" />
+          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6E695E]">
+            Gain
+          </span>
           <input
             type="range"
             min={0}
@@ -206,7 +219,7 @@ export function GenerativeStudio({
             aria-label="Master volume"
             className="min-w-0 flex-1 cursor-pointer"
           />
-          <span className="w-9 shrink-0 text-right font-mono text-xs text-slate-300">
+          <span className="w-9 shrink-0 text-right font-mono text-xs tabular-nums text-[#A29B8D]">
             {Math.round(volume * 100)}%
           </span>
         </div>
@@ -216,9 +229,9 @@ export function GenerativeStudio({
       <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Tempo</span>
+            <span className="text-[#A29B8D]">Tempo</span>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono font-semibold text-cyan-300">
+              <span className="font-mono font-semibold tabular-nums text-[#F2ECE0]">
                 {bpm} BPM
               </span>
               {activeStyleInfo && bpm !== activeStyleInfo.defaultBpm && (
@@ -226,7 +239,7 @@ export function GenerativeStudio({
                   type="button"
                   onClick={() => onChangeBpm(activeStyleInfo.defaultBpm)}
                   title="Reset to style default BPM"
-                  className="text-slate-500 hover:text-slate-300 cursor-pointer"
+                  className="text-[#6E695E] hover:text-[#F2ECE0] cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
                 </button>
@@ -246,8 +259,8 @@ export function GenerativeStudio({
 
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Density</span>
-            <span className="font-mono font-semibold text-cyan-300">
+            <span className="text-[#A29B8D]">Density</span>
+            <span className="font-mono font-semibold tabular-nums text-[#F2ECE0]">
               {Math.round(params.density * 100)}%
             </span>
           </div>
@@ -266,8 +279,8 @@ export function GenerativeStudio({
 
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Harmonic Tension</span>
-            <span className="font-mono font-semibold text-amber-300">
+            <span className="text-[#A29B8D]">Harmonic Tension</span>
+            <span className="font-mono font-semibold tabular-nums text-[#E5A93C]">
               {params.tension < 0.35
                 ? "Pure"
                 : params.tension < 0.7
@@ -291,8 +304,10 @@ export function GenerativeStudio({
 
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Deterministic Seed</span>
-            <span className="font-mono text-slate-500">live bar sync</span>
+            <span className="text-[#A29B8D]">Seed</span>
+            <span className="font-mono text-[10px] text-[#6E695E]">
+              bar-synced
+            </span>
           </div>
           <div className="flex gap-2">
             <input
@@ -304,7 +319,7 @@ export function GenerativeStudio({
                   seed: Math.max(0, Math.floor(Number(e.target.value) || 0)),
                 })
               }
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-200 outline-none focus:border-cyan-400"
+              className="w-full rounded-lg border border-[#2C3127] bg-[#0F110D] px-3 py-1.5 font-mono text-xs tabular-nums text-[#F2ECE0] outline-none focus:border-[#E5A93C]"
             />
             <button
               type="button"
@@ -314,9 +329,9 @@ export function GenerativeStudio({
                   seed: Math.floor(Math.random() * 9999) + 1,
                 })
               }
-              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400 hover:text-white cursor-pointer"
+              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-[#2C3127] bg-[#1B1E18] px-3 py-1.5 text-xs font-medium text-[#F2ECE0] transition hover:border-[#E5A93C] cursor-pointer"
             >
-              <Dices className="h-3.5 w-3.5" />
+              <Dices className="h-3.5 w-3.5 text-[#E5A93C]" />
               New
             </button>
           </div>
@@ -324,11 +339,11 @@ export function GenerativeStudio({
       </div>
 
       {/* Offline WAV Export Bar */}
-      <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5">
+      <div className="rounded-xl border border-[#242820] bg-[#0F110D] p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-300">
-              WAV Render Length
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6E695E]">
+              WAV Render
             </span>
             <div className="flex gap-1">
               {[4, 8, 16].map((b) => (
@@ -336,10 +351,10 @@ export function GenerativeStudio({
                   key={b}
                   type="button"
                   onClick={() => setExportBars(b)}
-                  className={`rounded-md border px-2 py-0.5 font-mono text-xs transition cursor-pointer ${
+                  className={`rounded border px-2 py-0.5 font-mono text-xs tabular-nums transition cursor-pointer ${
                     exportBars === b
-                      ? "border-cyan-400/70 bg-cyan-500/20 text-cyan-200"
-                      : "border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200"
+                      ? "border-[#E5A93C]/70 bg-[#E5A93C]/15 text-[#E5A93C]"
+                      : "border-[#242820] bg-[#141612] text-[#6E695E] hover:text-[#F2ECE0]"
                   }`}
                 >
                   {b} bars
@@ -352,12 +367,12 @@ export function GenerativeStudio({
             type="button"
             disabled={exporting}
             onClick={handleExport}
-            className="flex items-center gap-2 rounded-xl border border-cyan-500/50 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 rounded-lg border border-[#38D39F]/50 bg-[#38D39F]/15 px-3.5 py-2 text-xs font-semibold text-[#38D39F] transition hover:bg-[#38D39F]/25 disabled:opacity-50 cursor-pointer"
           >
             {exporting ? (
               <>
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                Rendering WAV…
+                Rendering…
               </>
             ) : (
               <>
@@ -369,7 +384,7 @@ export function GenerativeStudio({
         </div>
 
         {exportNotice && (
-          <p className="mt-2 font-mono text-[11px] text-emerald-300">
+          <p className="mt-2 font-mono text-[11px] text-[#38D39F]">
             {exportNotice}
           </p>
         )}

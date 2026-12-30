@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Microbe Music — Just Intonation Scale & Generative Studio",
+  title: "Microbe Music — Just Intonation Scale Lab & Generative Studio",
   description:
-    "Just-temperament microtonal scale engine and ClojureScript generative music studio with real-time Web Audio synthesis and WAV export.",
+    "Acoustic Microscopy Lab for Just Intonation scale design, ClojureScript generative music, and DAW tuning exports (.scl, .kbm, .ascl, .tun).",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased bg-[#080a0f] text-slate-100 selection:bg-cyan-500/30 font-sans">
+      <body className="antialiased bg-[#0C0D0B] text-[#F2ECE0] selection:bg-[#E5A93C]/25 selection:text-[#F2ECE0] font-sans">
         {children}
       </body>
     </html>

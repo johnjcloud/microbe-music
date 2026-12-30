@@ -47,7 +47,8 @@ const FORMAT_TABS: Array<{
     id: "tun",
     label: "AnaMark",
     ext: ".tun",
-    compat: "Self-contained 128-key table for u-he (Diva, Zebra), Serum, Omnisphere",
+    compat:
+      "Self-contained 128-key table for u-he (Diva, Zebra), Serum, Omnisphere",
   },
 ];
 
@@ -82,7 +83,10 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
     const kbm = exportScale(scale, "kbm", { name: scaleName, rootMidi });
     triggerBlobDownload(new Blob([scl.content], { type: scl.mime }), scl.filename);
     window.setTimeout(() => {
-      triggerBlobDownload(new Blob([kbm.content], { type: kbm.mime }), kbm.filename);
+      triggerBlobDownload(
+        new Blob([kbm.content], { type: kbm.mime }),
+        kbm.filename
+      );
     }, 180);
   }
 
@@ -97,21 +101,21 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 shadow-xl backdrop-blur">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <section className="rounded-2xl border border-[#272B23] bg-[#141612] p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#23271F] pb-3">
         <div className="flex items-center gap-2">
-          <FileCode2 className="h-4 w-4 text-cyan-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
-            Export Tuning Files for DAWs & Synths
+          <FileCode2 className="h-3.5 w-3.5 text-[#5B9BD5]" />
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A29B8D]">
+            04 · Export Tuning Files
           </h2>
         </div>
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-[#6E695E]">
           {exported.filename}
         </span>
       </div>
 
       {/* Format Tabs */}
-      <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1 sm:grid-cols-4">
+      <div className="mb-3 grid grid-cols-2 gap-1 rounded-lg border border-[#242820] bg-[#0F110D] p-1 sm:grid-cols-4">
         {FORMAT_TABS.map((tab) => {
           const active = tab.id === format;
           return (
@@ -119,42 +123,46 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
               key={tab.id}
               type="button"
               onClick={() => setFormat(tab.id)}
-              className={`rounded-lg px-2.5 py-2 text-xs font-medium transition cursor-pointer ${
+              className={`rounded-md px-2.5 py-2 text-xs font-medium transition cursor-pointer ${
                 active
-                  ? "bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-400/40"
-                  : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                  ? "bg-[#1E221B] text-[#F2ECE0] ring-1 ring-[#E5A93C]/50"
+                  : "text-[#6E695E] hover:text-[#F2ECE0]"
               }`}
             >
               <span>{tab.label}</span>{" "}
-              <span className="font-mono text-[11px] opacity-80">{tab.ext}</span>
+              <span className="font-mono text-[11px] opacity-80">
+                {tab.ext}
+              </span>
             </button>
           );
         })}
       </div>
 
-      <p className="mb-4 text-xs text-slate-400">{activeMeta.compat}</p>
+      <p className="mb-4 text-xs text-[#A29B8D]">{activeMeta.compat}</p>
 
       {/* Root MIDI Mapping + Download Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#242820] bg-[#0F110D] p-3.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-slate-400">Root MIDI Key</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6E695E]">
+            Root MIDI
+          </span>
           <div className="flex flex-wrap gap-1">
             {ROOT_MIDI_OPTIONS.map((opt) => (
               <button
                 key={opt.midi}
                 type="button"
                 onClick={() => setRootMidi(opt.midi)}
-                className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition cursor-pointer ${
+                className={`rounded border px-2 py-0.5 font-mono text-[11px] tabular-nums transition cursor-pointer ${
                   rootMidi === opt.midi
-                    ? "border-amber-400/70 bg-amber-500/15 text-amber-200"
-                    : "border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200"
+                    ? "border-[#E5A93C]/70 bg-[#E5A93C]/15 text-[#E5A93C]"
+                    : "border-[#242820] bg-[#141612] text-[#6E695E] hover:text-[#F2ECE0]"
                 }`}
               >
                 {opt.label}
               </button>
             ))}
           </div>
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="font-mono text-[11px] tabular-nums text-[#6E695E]">
             → {scale.baseHz} Hz
           </span>
         </div>
@@ -163,11 +171,11 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
           <button
             type="button"
             onClick={copyContent}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 cursor-pointer"
+            className="flex items-center gap-1.5 rounded-lg border border-[#2C3127] bg-[#141612] px-3 py-1.5 text-xs font-medium text-[#A29B8D] transition hover:border-[#3A4034] hover:text-[#F2ECE0] cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-[#38D39F]" />
                 Copied
               </>
             ) : (
@@ -182,7 +190,7 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
             <button
               type="button"
               onClick={downloadScalaPair}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400 hover:text-white cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-[#2C3127] bg-[#1B1E18] px-3 py-1.5 text-xs font-medium text-[#F2ECE0] transition hover:border-[#E5A93C] cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
               .scl + .kbm
@@ -192,7 +200,7 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
           <button
             type="button"
             onClick={downloadCurrent}
-            className="flex items-center gap-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/20 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/30 cursor-pointer"
+            className="flex items-center gap-1.5 rounded-lg border border-[#E5A93C]/60 bg-[#E5A93C]/16 px-3.5 py-1.5 text-xs font-semibold text-[#E5A93C] transition hover:bg-[#E5A93C]/26 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             Download {activeMeta.ext}
@@ -205,9 +213,9 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
         <button
           type="button"
           onClick={() => setShowPreview((v) => !v)}
-          className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2 text-xs text-slate-400 transition hover:text-slate-200 cursor-pointer"
+          className="flex items-center justify-between rounded-lg border border-[#242820] bg-[#0F110D] px-3 py-2 text-xs text-[#A29B8D] transition hover:text-[#F2ECE0] cursor-pointer"
         >
-          <span>Inspect {activeMeta.ext} File Preview</span>
+          <span>Inspect {activeMeta.ext} Preview</span>
           {showPreview ? (
             <ChevronUp className="h-3.5 w-3.5" />
           ) : (
@@ -218,11 +226,11 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
         <button
           type="button"
           onClick={() => setShowPaths((v) => !v)}
-          className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2 text-xs text-slate-400 transition hover:text-slate-200 cursor-pointer"
+          className="flex items-center justify-between rounded-lg border border-[#242820] bg-[#0F110D] px-3 py-2 text-xs text-[#A29B8D] transition hover:text-[#F2ECE0] cursor-pointer"
         >
           <span className="flex items-center gap-1.5">
-            <FolderOpen className="h-3.5 w-3.5 text-amber-400" />
-            DAW Tuning Folder Paths
+            <FolderOpen className="h-3.5 w-3.5 text-[#E5A93C]" />
+            DAW Tuning Folders
           </span>
           {showPaths ? (
             <ChevronUp className="h-3.5 w-3.5" />
@@ -233,27 +241,27 @@ export function ScaleExportPanel({ scale, scaleName }: ScaleExportPanelProps) {
       </div>
 
       {showPreview && (
-        <pre className="mt-2 max-h-52 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] leading-relaxed text-cyan-200/90">
+        <pre className="mt-2 max-h-52 overflow-auto rounded-lg border border-[#242820] bg-[#0B0C0A] p-3 font-mono text-[11px] leading-relaxed text-[#A5D3BD]">
           {exported.content}
         </pre>
       )}
 
       {showPaths && (
-        <div className="mt-2 space-y-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-3 font-mono text-[11px] text-slate-300">
+        <div className="mt-2 space-y-1.5 rounded-lg border border-[#242820] bg-[#0B0C0A] p-3 font-mono text-[11px] text-[#A29B8D]">
           <div>
-            <span className="text-amber-300">Ableton Live 12 (.ascl / .scl):</span>{" "}
+            <span className="text-[#E5A93C]">Ableton Live 12 (.ascl / .scl):</span>{" "}
             ~/Music/Ableton/User Library/Tunings/ (or drag onto Tuning sidebar)
           </div>
           <div>
-            <span className="text-cyan-300">Surge XT (.scl / .kbm):</span>{" "}
+            <span className="text-[#38D39F]">Surge XT (.scl / .kbm):</span>{" "}
             ~/Documents/Surge XT/tunings/ · Linux: ~/.local/share/surge-xt/tunings/
           </div>
           <div>
-            <span className="text-emerald-300">u-he Diva / Zebra (.tun):</span>{" "}
+            <span className="text-[#5B9BD5]">u-he Diva / Zebra (.tun):</span>{" "}
             ~/Library/Application Support/u-he/Tunefiles/ · Linux: ~/.u-he/Tunefiles/
           </div>
           <div>
-            <span className="text-violet-300">Vital / Serum / Pianoteq:</span>{" "}
+            <span className="text-[#B48EAD]">Vital / Serum / Pianoteq:</span>{" "}
             Load directly from any folder via Tuning / Advanced tab or drag-and-drop.
           </div>
         </div>

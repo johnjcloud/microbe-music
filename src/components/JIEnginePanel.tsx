@@ -84,32 +84,32 @@ export function JIEnginePanel({
       : Math.floor((config.scaleSize - 1) / 4);
 
   return (
-    <section className="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 shadow-xl backdrop-blur">
-      <div className="mb-4 flex items-center justify-between gap-2">
+    <section className="rounded-2xl border border-[#272B23] bg-[#141612] p-5">
+      <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#23271F] pb-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-amber-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
-            JI Scale Engine
+          <Sparkles className="h-3.5 w-3.5 text-[#E5A93C]" />
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A29B8D]">
+            01 · JI Scale Engine
           </h2>
         </div>
-        <span className="rounded-full border border-slate-700/80 bg-slate-800/80 px-2.5 py-0.5 font-mono text-xs text-cyan-300">
-          {scale.primeLimit}-limit · avg TH {scale.avgTenney.toFixed(2)}
+        <span className="rounded-md border border-[#2A2F26] bg-[#0F110D] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#38D39F]">
+          {scale.primeLimit}-limit · TH {scale.avgTenney.toFixed(2)}
         </span>
       </div>
 
-      {/* Active Scale Name Banner */}
-      <div className="mb-4 rounded-xl border border-amber-500/25 bg-gradient-to-r from-amber-500/10 via-slate-950/60 to-cyan-500/10 px-3.5 py-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm font-semibold text-amber-200">
+      {/* Active Specimen Scale Plate */}
+      <div className="mb-4 rounded-xl border border-[#32362B] bg-[#0F110D] px-4 py-3">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-serif text-lg font-medium tracking-tight text-[#F2ECE0]">
             {activeScaleName}
           </span>
           {activeFamous && (
-            <span className="font-mono text-[10px] text-slate-400">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#6E695E]">
               {activeFamous.era}
             </span>
           )}
         </div>
-        <p className="mt-0.5 text-xs text-slate-400">
+        <p className="mt-1 text-xs leading-relaxed text-[#A29B8D]">
           {activeFamous
             ? activeFamous.flavor
             : `Custom ${scale.size}-note ${scale.mode} scale derived from ${scale.seedRatioStr} in period ${scale.periodStr}.`}
@@ -118,9 +118,9 @@ export function JIEnginePanel({
 
       {/* Famous Ratio-Derived Scales */}
       <div className="mb-5">
-        <div className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-400">
-          <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
-          Famous Ratio-Derived Scales
+        <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6E695E]">
+          <BookOpen className="h-3 w-3 text-[#E5A93C]" />
+          Historical &amp; Reference Scales
         </div>
         <div className="grid max-h-40 grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
           {famousScales.map((fs) => {
@@ -131,14 +131,20 @@ export function JIEnginePanel({
                 type="button"
                 title={fs.flavor}
                 onClick={() => onSelectFamousScale(fs)}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left transition cursor-pointer ${
+                className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition cursor-pointer ${
                   active
-                    ? "border-amber-400/80 bg-amber-500/15 text-amber-100"
-                    : "border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 hover:text-white"
+                    ? "border-[#E5A93C]/70 bg-[#E5A93C]/12 text-[#F2ECE0]"
+                    : "border-[#242820] bg-[#0F110D] text-[#A29B8D] hover:border-[#3A4034] hover:text-[#F2ECE0]"
                 }`}
               >
                 <span className="truncate text-xs font-medium">{fs.name}</span>
-                <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+                <span
+                  className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums font-semibold ${
+                    active
+                      ? "bg-[#E5A93C]/20 text-[#E5A93C]"
+                      : "bg-[#191C16] text-[#A29B8D]"
+                  }`}
+                >
                   {fs.seedRatio}
                 </span>
               </button>
@@ -147,11 +153,11 @@ export function JIEnginePanel({
         </div>
       </div>
 
-      {/* Seed Ratio Input */}
+      {/* Custom Seed Ratio Input */}
       <div className="mb-4">
-        <label className="mb-1.5 block text-xs font-medium text-slate-400">
-          Custom Seed Ratio (<span className="font-mono text-slate-300">p:q</span>{" "}
-          or <span className="font-mono text-slate-300">p/q</span>)
+        <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6E695E]">
+          Seed Ratio (<span className="font-mono text-[#A29B8D]">p:q</span> or{" "}
+          <span className="font-mono text-[#A29B8D]">p/q</span>)
         </label>
         <div className="flex items-center gap-2">
           <input
@@ -160,30 +166,30 @@ export function JIEnginePanel({
             onChange={(e) => applyRatioString(e.target.value)}
             placeholder="3:2"
             aria-label="Seed ratio"
-            className="w-28 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-lg font-semibold text-amber-300 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+            className="w-28 rounded-lg border border-[#32372C] bg-[#0F110D] px-3 py-2 font-mono text-lg font-semibold tabular-nums text-[#E5A93C] outline-none transition focus:border-[#E5A93C]"
           />
           {parsedCurrent.ok && (
-            <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 font-mono text-xs text-slate-300">
+            <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#242820] bg-[#0F110D] px-3 py-2 font-mono text-xs tabular-nums text-[#A29B8D]">
               <span>
-                <span className="text-slate-500">reduced </span>
-                <strong className="text-amber-300">{parsedCurrent.ratioStr}</strong>
+                <span className="text-[#6E695E]">red </span>
+                <strong className="text-[#E5A93C]">{parsedCurrent.ratioStr}</strong>
               </span>
               <span>
-                <span className="text-slate-500">cents </span>
-                {parsedCurrent.cents?.toFixed(1)}¢
+                <span className="text-[#6E695E]">¢ </span>
+                {parsedCurrent.cents?.toFixed(1)}
               </span>
               <span>
-                <span className="text-slate-500">TH </span>
+                <span className="text-[#6E695E]">TH </span>
                 {parsedCurrent.tenneyHeight?.toFixed(2)}
               </span>
             </div>
           )}
         </div>
         {ratioError && (
-          <p className="mt-1.5 text-xs text-rose-400">{ratioError}</p>
+          <p className="mt-1.5 text-xs text-[#E05263]">{ratioError}</p>
         )}
 
-        {/* Quick Seed Ratio Chips */}
+        {/* Quick Ratio Chips */}
         <div className="mt-2 flex flex-wrap gap-1">
           {presets.map((p) => {
             const active = config.seedRatio === p.ratio;
@@ -193,10 +199,10 @@ export function JIEnginePanel({
                 type="button"
                 title={`${p.name} — ${p.flavor}`}
                 onClick={() => applyRatioString(p.ratio)}
-                className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition cursor-pointer ${
+                className={`rounded border px-2 py-0.5 font-mono text-[11px] tabular-nums transition cursor-pointer ${
                   active
-                    ? "border-cyan-400/70 bg-cyan-500/15 text-cyan-200"
-                    : "border-slate-800 bg-slate-950/70 text-slate-400 hover:border-slate-600 hover:text-slate-200"
+                    ? "border-[#E5A93C]/65 bg-[#E5A93C]/15 text-[#E5A93C]"
+                    : "border-[#242820] bg-[#0F110D] text-[#6E695E] hover:border-[#3A4034] hover:text-[#F2ECE0]"
                 }`}
               >
                 {p.ratio}
@@ -208,15 +214,15 @@ export function JIEnginePanel({
 
       {/* Mode Switcher */}
       <div className="mb-5">
-        <div className="mb-1.5 text-xs font-medium text-slate-400">
+        <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6E695E]">
           Derivation Mode
         </div>
-        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1">
+        <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#242820] bg-[#0F110D] p-1">
           {(
             [
-              { id: "generator", label: "Generator Stack", icon: Sliders },
-              { id: "lattice", label: "Seeded Lattice", icon: Layers },
-              { id: "harmonic", label: "Harmonic Series", icon: Waves },
+              { id: "generator", label: "Generator", icon: Sliders },
+              { id: "lattice", label: "Lattice", icon: Layers },
+              { id: "harmonic", label: "Harmonic", icon: Waves },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const active = config.mode === id;
@@ -225,13 +231,17 @@ export function JIEnginePanel({
                 key={id}
                 type="button"
                 onClick={() => setMode(id)}
-                className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium transition cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs font-medium transition cursor-pointer ${
                   active
-                    ? "bg-cyan-500/20 text-cyan-200 shadow-inner ring-1 ring-cyan-400/40"
-                    : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                    ? "bg-[#1E221B] text-[#F2ECE0] ring-1 ring-[#38D39F]/50"
+                    : "text-[#6E695E] hover:text-[#F2ECE0]"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <Icon
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    active ? "text-[#38D39F]" : ""
+                  }`}
+                />
                 <span className="truncate">{label}</span>
               </button>
             );
@@ -239,12 +249,12 @@ export function JIEnginePanel({
         </div>
       </div>
 
-      {/* Scale Size & Base Frequency */}
+      {/* Scale Size, Period & Root Hz */}
       <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Scale Size</span>
-            <span className="font-mono font-semibold text-cyan-300">
+            <span className="text-[#A29B8D]">Scale Size</span>
+            <span className="font-mono font-semibold tabular-nums text-[#F2ECE0]">
               {config.scaleSize} notes
             </span>
           </div>
@@ -263,17 +273,17 @@ export function JIEnginePanel({
 
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="text-slate-400">Period</span>
+            <span className="text-[#A29B8D]">Period</span>
             <div className="flex gap-1">
               {(["2:1", "3:1"] as const).map((per) => (
                 <button
                   key={per}
                   type="button"
                   onClick={() => onChange({ ...config, period: per })}
-                  className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition cursor-pointer ${
+                  className={`rounded border px-2 py-0.5 font-mono text-[11px] tabular-nums transition cursor-pointer ${
                     config.period === per
-                      ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-200"
-                      : "border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200"
+                      ? "border-[#38D39F]/60 bg-[#38D39F]/15 text-[#38D39F]"
+                      : "border-[#272B23] bg-[#0F110D] text-[#6E695E] hover:text-[#F2ECE0]"
                   }`}
                 >
                   {per === "2:1" ? "2:1 Oct" : "3:1 Tritave"}
@@ -281,8 +291,8 @@ export function JIEnginePanel({
               ))}
             </div>
           </div>
-          <div className="mt-2 flex items-center gap-2">
-            <span className="text-xs text-slate-400">Root Hz</span>
+          <div className="mt-2 flex items-center gap-1.5">
+            <span className="text-xs text-[#6E695E]">Hz</span>
             <input
               type="number"
               min={50}
@@ -292,10 +302,13 @@ export function JIEnginePanel({
               onChange={(e) =>
                 onChange({
                   ...config,
-                  baseHz: Math.max(50, Math.min(1000, Number(e.target.value) || 220)),
+                  baseHz: Math.max(
+                    50,
+                    Math.min(1000, Number(e.target.value) || 220)
+                  ),
                 })
               }
-              className="w-20 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 font-mono text-xs text-slate-200 outline-none focus:border-cyan-400"
+              className="w-18 rounded-md border border-[#2C3127] bg-[#0F110D] px-2 py-1 font-mono text-xs tabular-nums text-[#F2ECE0] outline-none focus:border-[#E5A93C]"
             />
             <div className="flex flex-wrap gap-1">
               {BASE_HZ_PRESETS.slice(0, 3).map((b) => (
@@ -303,7 +316,7 @@ export function JIEnginePanel({
                   key={b.hz}
                   type="button"
                   onClick={() => onChange({ ...config, baseHz: b.hz })}
-                  className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 hover:border-slate-600 hover:text-slate-200 cursor-pointer"
+                  className="rounded border border-[#242820] bg-[#0F110D] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#6E695E] hover:border-[#3A4034] hover:text-[#F2ECE0] cursor-pointer"
                 >
                   {b.label}
                 </button>
@@ -314,21 +327,23 @@ export function JIEnginePanel({
       </div>
 
       {/* Mode-Specific Controls */}
-      <div className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5">
+      <div className="rounded-xl border border-[#242820] bg-[#0F110D] p-3.5">
         {config.mode === "lattice" && (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-slate-400">Secondary Anchor</span>
+              <span className="text-xs text-[#A29B8D]">Secondary Anchor</span>
               <div className="flex flex-wrap gap-1.5">
                 {ANCHOR_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
                     type="button"
-                    onClick={() => onChange({ ...config, anchorRatio: opt.value })}
-                    className={`rounded-lg border px-2 py-1 font-mono text-xs transition cursor-pointer ${
+                    onClick={() =>
+                      onChange({ ...config, anchorRatio: opt.value })
+                    }
+                    className={`rounded-md border px-2 py-1 font-mono text-xs tabular-nums transition cursor-pointer ${
                       (config.anchorRatio ?? "3:2") === opt.value
-                        ? "border-cyan-400/70 bg-cyan-500/20 text-cyan-200"
-                        : "border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200"
+                        ? "border-[#5B9BD5]/70 bg-[#5B9BD5]/15 text-[#F2ECE0]"
+                        : "border-[#242820] bg-[#141612] text-[#6E695E] hover:text-[#F2ECE0]"
                     }`}
                   >
                     {opt.label}
@@ -340,8 +355,8 @@ export function JIEnginePanel({
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <div className="mb-1 flex justify-between text-xs">
-                  <span className="text-slate-400">Min Step Guard</span>
-                  <span className="font-mono text-slate-300">
+                  <span className="text-[#A29B8D]">Min Step Guard</span>
+                  <span className="font-mono tabular-nums text-[#F2ECE0]">
                     {config.minStepCents ?? 35}¢
                   </span>
                 </div>
@@ -358,7 +373,7 @@ export function JIEnginePanel({
                 />
               </div>
 
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs text-slate-300 cursor-pointer">
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#242820] bg-[#141612] px-3 py-2 text-xs text-[#A29B8D] cursor-pointer">
                 <span>Pin reciprocal (1/seed)</span>
                 <input
                   type="checkbox"
@@ -366,19 +381,21 @@ export function JIEnginePanel({
                   onChange={(e) =>
                     onChange({ ...config, includeReciprocal: e.target.checked })
                   }
-                  className="h-4 w-4 accent-cyan-400"
+                  className="h-4 w-4 accent-[#38D39F]"
                 />
               </label>
             </div>
             {scale.meta?.effectiveAnchor && (
-              <p className="text-[11px] text-slate-500">
-                Active lattice axes:{" "}
-                <span className="font-mono text-amber-300">{scale.seedRatioStr}</span>{" "}
+              <p className="text-[11px] text-[#6E695E]">
+                Lattice axes:{" "}
+                <span className="font-mono text-[#E5A93C]">
+                  {scale.seedRatioStr}
+                </span>{" "}
                 ×{" "}
-                <span className="font-mono text-cyan-300">
+                <span className="font-mono text-[#5B9BD5]">
                   {String(scale.meta.effectiveAnchor)}
                 </span>{" "}
-                pruned by Tenney consonance.
+                pruned by Tenney height.
               </p>
             )}
           </div>
@@ -388,9 +405,11 @@ export function JIEnginePanel({
           <div className="space-y-3">
             <div>
               <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="text-slate-400">
-                  Moment of Symmetry (MOS) Sizes for{" "}
-                  <span className="font-mono text-amber-300">{scale.seedRatioStr}</span>
+                <span className="text-[#A29B8D]">
+                  Moment of Symmetry (MOS) for{" "}
+                  <span className="font-mono text-[#E5A93C]">
+                    {scale.seedRatioStr}
+                  </span>
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -403,22 +422,24 @@ export function JIEnginePanel({
                         <button
                           key={m.size}
                           type="button"
-                          onClick={() => onChange({ ...config, scaleSize: m.size })}
-                          className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition cursor-pointer ${
+                          onClick={() =>
+                            onChange({ ...config, scaleSize: m.size })
+                          }
+                          className={`rounded-md border px-2.5 py-1 font-mono text-xs tabular-nums transition cursor-pointer ${
                             active
-                              ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
-                              : "border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/50"
+                              ? "border-[#38D39F]/70 bg-[#38D39F]/15 text-[#38D39F]"
+                              : "border-[#272B23] bg-[#141612] text-[#A29B8D] hover:border-[#38D39F]/40 hover:text-[#F2ECE0]"
                           }`}
                         >
                           {m.size}{" "}
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[10px] opacity-75">
                             ({m.pattern})
                           </span>
                         </button>
                       );
                     })
                 ) : (
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[#6E695E]">
                     No classic MOS sizes in 5–16 range for this ratio.
                   </span>
                 )}
@@ -427,11 +448,11 @@ export function JIEnginePanel({
 
             <div>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="text-slate-400">
+                <span className="text-[#A29B8D]">
                   Undertonal Down-Steps (g⁻ᵏ)
                 </span>
-                <span className="font-mono text-slate-300">
-                  -{effectiveDown} down / +{config.scaleSize - 1 - effectiveDown} up
+                <span className="font-mono tabular-nums text-[#F2ECE0]">
+                  -{effectiveDown} / +{config.scaleSize - 1 - effectiveDown}
                 </span>
               </div>
               <input
@@ -452,7 +473,7 @@ export function JIEnginePanel({
         {config.mode === "harmonic" && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-400">Spectral Polarity</span>
+              <span className="text-xs text-[#A29B8D]">Spectral Polarity</span>
               <div className="flex gap-1.5">
                 {(
                   [
@@ -464,10 +485,10 @@ export function JIEnginePanel({
                     key={pol.id}
                     type="button"
                     onClick={() => onChange({ ...config, polarity: pol.id })}
-                    className={`rounded-lg border px-2.5 py-1 text-xs transition cursor-pointer ${
+                    className={`rounded-md border px-2.5 py-1 text-xs transition cursor-pointer ${
                       (config.polarity ?? "otonal") === pol.id
-                        ? "border-cyan-400/70 bg-cyan-500/20 text-cyan-200"
-                        : "border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200"
+                        ? "border-[#38D39F]/70 bg-[#38D39F]/15 text-[#38D39F]"
+                        : "border-[#242820] bg-[#141612] text-[#6E695E] hover:text-[#F2ECE0]"
                     }`}
                   >
                     {pol.label}
@@ -475,12 +496,16 @@ export function JIEnginePanel({
                 ))}
               </div>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#6E695E]">
               Harmonic window anchored at harmonic{" "}
-              <span className="font-mono text-cyan-300">
+              <span className="font-mono text-[#38D39F]">
                 {String(scale.meta?.harmonicRoot ?? 8)}
               </span>{" "}
-              containing <span className="font-mono text-amber-300">{scale.seedRatioStr}</span>.
+              containing{" "}
+              <span className="font-mono text-[#E5A93C]">
+                {scale.seedRatioStr}
+              </span>
+              .
             </p>
           </div>
         )}

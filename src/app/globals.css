@@ -1,24 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080a0f;
-  --foreground: #f1f5f9;
+  --mm-bg: #0c0d0b;
+  --mm-surface: #141612;
+  --mm-surface-raised: #1b1e18;
+  --mm-surface-inset: #0f110d;
+  --mm-border: #272b23;
+  --mm-border-strong: #3a4034;
+  --mm-ink: #f2ece0;
+  --mm-ink-muted: #a29b8d;
+  --mm-ink-dim: #6e695e;
+  --mm-tonic: #38d39f;
+  --mm-seed: #e5a93c;
+  --mm-anchor: #5b9bd5;
+  --mm-color: #b48ead;
+  --mm-wolf: #e05263;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--mm-bg);
+  --color-foreground: var(--mm-ink);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
 body {
-  background: radial-gradient(circle at 20% 0%, #101727 0%, #080a0f 55%);
-  color: var(--foreground);
+  background-color: var(--mm-bg);
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(56, 211, 159, 0.055) 0%, transparent 45%),
+    radial-gradient(circle at 82% 8%, rgba(229, 169, 60, 0.045) 0%, transparent 42%),
+    radial-gradient(rgba(242, 236, 224, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  color: var(--mm-ink);
   min-height: 100vh;
 }
 
-/* Crisp custom range sliders */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Braun / Monome-inspired flat tactile faders */
 input[type="range"] {
-  accent-color: #22d3ee;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 18px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: #272b23;
+  border: 1px solid #1e211b;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e5a93c;
+  border: 2px solid #0c0d0b;
+  box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.45);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #f2ece0;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: #272b23;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e5a93c;
+  border: 2px solid #0c0d0b;
+}
+
+/* Subtle darkroom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f110d;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c3127;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #42493b;
 }

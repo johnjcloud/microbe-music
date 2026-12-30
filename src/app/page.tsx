@@ -12,6 +12,7 @@ import {
 import { renderWavExport, triggerBlobDownload } from "@/audio/wavExport";
 import { GenerativeStudio } from "@/components/GenerativeStudio";
 import { JIEnginePanel } from "@/components/JIEnginePanel";
+import { MicrobeLogo } from "@/components/MicrobeLogo";
 import { ScaleExplorer } from "@/components/ScaleExplorer";
 import { ScaleExportPanel } from "@/components/ScaleExportPanel";
 import {
@@ -426,36 +427,45 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Studio Header */}
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-5">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Microbe Music
-            </h1>
-            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-300">
-              JI + CLJS Engine
-            </span>
+      {/* Studio Instrument Header — v1.1 Acoustic Microscopy Lab */}
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#272B23] pb-5">
+        <div className="flex items-center gap-3.5">
+          <MicrobeLogo
+            ratioStr={scale.seedRatioStr}
+            size={50}
+            isPlaying={isPlaying}
+          />
+          <div>
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <h1 className="font-serif text-2xl font-medium tracking-tight text-[#F2ECE0] sm:text-3xl">
+                Microbe Music
+              </h1>
+              <span className="rounded border border-[#2C3127] bg-[#141612] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#38D39F]">
+                v1.1 · JI + CLJS
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs tracking-wide text-[#A29B8D]">
+              Acoustic Microscopy Lab — Just Intonation scale craft, ClojureScript
+              generative synthesis &amp; DAW tuning export.
+            </p>
           </div>
-          <p className="mt-1.5 text-sm text-slate-400">
-            Specify a ratio, derive a pure Just Intonation microtonal scale, and
-            generate evolving music in real time.
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-amber-200">
-            {activeScaleName} · {scale.seedRatioStr}
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
+          <span className="rounded-lg border border-[#E5A93C]/40 bg-[#141612] px-3 py-1.5 text-[#E5A93C]">
+            <span className="font-serif text-sm font-normal text-[#F2ECE0] mr-1.5">
+              {activeScaleName}
+            </span>
+            {scale.seedRatioStr}
           </span>
-          <span className="rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-slate-300">
-            {scale.mode} · {scale.size} notes · {scale.baseHz} Hz
+          <span className="rounded-lg border border-[#272B23] bg-[#141612] px-3 py-1.5 text-[#A29B8D]">
+            {scale.mode} · {scale.size} deg · {scale.baseHz} Hz
           </span>
         </div>
       </header>
 
       {audioError && (
-        <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
+        <div className="mb-4 rounded-xl border border-[#E05263]/45 bg-[#E05263]/12 px-4 py-2.5 text-xs text-[#F49AA5]">
           Audio engine error: {audioError}
         </div>
       )}
